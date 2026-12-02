@@ -1,5 +1,6 @@
 # Cargo audit scans optional packages recorded in Cargo.lock.
 # Keep only unreachable package advisories on this narrow exception list.
+# A finding with no patched release is recorded here with the check cargo audit names.
 # Recheck each entry when its upstream dependency changes.
 
 [advisories]
@@ -17,4 +18,32 @@ ignore = [
     "RUSTSEC-2025-0111",
     # tracing-subscriber 0.2.25 is an unused optional legacy test dependency.
     "RUSTSEC-2025-0055",
+    # libp2p 0.56.0 requires libp2p-gossipsub ^0.49.0. RUSTSEC-2026-0534 is first patched in 0.50.1, which that requirement does not select.
+    "RUSTSEC-2026-0534",
+    # alloy-provider 1.8.3 requires lru ^0.16. RUSTSEC-2026-0253 is first patched in 0.18.2, which that requirement does not select.
+    "RUSTSEC-2026-0253",
+    # ed25519-dalek 2.2.0, x25519-dalek 2.0.1, schnorrkel 0.11.5, and snow 0.9.6 require curve25519-dalek 4. RUSTSEC-2026-0620 is first patched in 5.1.0.
+    "RUSTSEC-2026-0620",
+    # elliptic-curve 0.13.8 requires crypto-bigint 0.5. RUSTSEC-2026-0387 is first patched in 0.7.6.
+    "RUSTSEC-2026-0387",
+    # astral-tokio-tar 0.6.4 is unmaintained. RUSTSEC-2026-0440 has no patched upgrade.
+    "RUSTSEC-2026-0440",
+    # bincode 1.3.3 is unmaintained. RUSTSEC-2025-0141 has no patched upgrade.
+    "RUSTSEC-2025-0141",
+    # chrono 0.4.44 is unmaintained. RUSTSEC-2026-0543 has no patched upgrade.
+    "RUSTSEC-2026-0543",
+    # core2 0.4.0 is unmaintained and yanked. RUSTSEC-2026-0105 has no patched upgrade.
+    "RUSTSEC-2026-0105",
+    # derivative 2.2.0 is unmaintained. RUSTSEC-2024-0388 has no patched upgrade.
+    "RUSTSEC-2024-0388",
+    # libsecp256k1 0.7.2 is unmaintained. RUSTSEC-2025-0161 has no patched upgrade.
+    "RUSTSEC-2025-0161",
+    # paste 1.0.15 is unmaintained. RUSTSEC-2024-0436 has no patched upgrade.
+    "RUSTSEC-2024-0436",
+    # pin-utils 0.1.0 is unmaintained. RUSTSEC-2026-0441 has no patched upgrade.
+    "RUSTSEC-2026-0441",
+    # rustls-pemfile 2.2.0 is unmaintained. RUSTSEC-2025-0134 has no patched upgrade.
+    "RUSTSEC-2025-0134",
+    # unsafe-libyaml 0.2.11 is unmaintained. RUSTSEC-2024-0449 has no patched upgrade.
+    "RUSTSEC-2024-0449",
 ]
